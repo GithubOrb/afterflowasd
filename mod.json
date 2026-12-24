@@ -1,20 +1,18 @@
 {
-  "geode": "6.0.0",
+  "geode": "6.1.0",
   "gd": {
     "win": "2.2091",
     "mac": "2.2091",
     "android": "2.2091",
     "ios": "2.2091"
   },
-  "id": "afterflow.prsevend",
-  "name": "Afterflow",
-  "version": "2.3.0",
-  "developer": "prsevend",
-  "description": "a predictive input cheat that fixes your early clicks and makes them accurate, with customizable UI colors and a polished control panel.",
+  "id": "cvolton.misc_bugfixes",
+  "name": "Misc Bugfixes",
+  "version": "v1.13.0",
+  "developer": "Cvolton",
+  "description": "The 2.21 before the actual 2.21...",
   "tags": [
-    "gameplay",
-    "utility",
-    "developer"
+    "bugfix"
   ],
   "resources": {
     "files": [
