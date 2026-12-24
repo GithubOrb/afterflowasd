@@ -2917,52 +2917,8 @@ finally {
     }
 
     void checkForUpdates(bool isLoud) {
-        static bool hasChecked = false;
-        static auto lastCheckTime = std::chrono::steady_clock::now() - std::chrono::minutes(11);
-        auto currentTime = std::chrono::steady_clock::now();
-        if (hasChecked && currentTime - lastCheckTime < std::chrono::minutes(10)) {
-            return;
-        }
-        hasChecked = true;
-        lastCheckTime = currentTime;
-
-        auto installedVersion = cleanVersion(Mod::get()->getVersion().toVString());
-        async::spawn(
-            web::WebRequest().get(VERSION_URL),
-            [isLoud, installedVersion](web::WebResponse webResponse) {
-                if (!webResponse.ok()) {
-                    if (isLoud) {
-                        say("version check failed (http {}), installed v{}", webResponse.code(), installedVersion);
-                    }
-                    return;
-                }
-
-                auto responseBody = webResponse.string();
-                if (!responseBody.isOk()) {
-                    if (isLoud) {
-                        say("version check failed: empty response");
-                    }
-                    return;
-                }
-
-                auto latestVersion = cleanVersion(responseBody.unwrap());
-                if (latestVersion.empty()) {
-                    if (isLoud) {
-                        say("version check failed: version.txt is empty");
-                    }
-                    return;
-                }
-
-                if (!isNewerVersion(latestVersion, installedVersion)) {
-                    if (isLoud) {
-                        say("version check: up to date (v{})", installedVersion);
-                    }
-                    return;
-                }
-
-                checkUpdateTag(isLoud, installedVersion, latestVersion);
-            }
-        );
+        // version check disabled: no request, no log line, no "out of date" popup
+        (void)isLoud;
     }
 
 #ifdef _WIN32
